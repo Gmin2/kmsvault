@@ -1,0 +1,100 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+
+  /* ── Dark (default) ──────────────────────── */
+  --color-base: #09090b;
+  --color-surface: #0c0c0f;
+  --color-panel: #111114;
+  --color-raised: #18181c;
+  --color-well: #0a0a0d;
+
+  --color-edge: #1e1e24;
+  --color-edge-lit: #2a2a32;
+
+  --color-t1: #ececf0;
+  --color-t2: #8c8c9e;
+  --color-t3: #5c5c6e;
+
+  --color-em: #10b981;
+  --color-em-dim: rgba(16, 185, 129, 0.10);
+  --color-em-mid: rgba(16, 185, 129, 0.20);
+
+  --color-danger: #f43f5e;
+  --color-warn: #eab308;
+  --color-blue: #3b82f6;
+  --color-purple: #a78bfa;
+  --color-orange: #f97316;
+  --color-cyan: #22d3ee;
+}
+
+/* ── Light theme overrides ─────────────────── */
+[data-theme="light"] {
+  --color-base: #f5f5f3;
+  --color-surface: #eeeee9;
+  --color-panel: #ffffff;
+  --color-raised: #f0efeb;
+  --color-well: #e8e8e3;
+
+  --color-edge: #ddddd6;
+  --color-edge-lit: #c8c8c0;
+
+  --color-t1: #1a1a1f;
+  --color-t2: #5c5c6a;
+  --color-t3: #8c8c98;
+
+  --color-em: #059669;
+  --color-em-dim: rgba(5, 150, 105, 0.08);
+  --color-em-mid: rgba(5, 150, 105, 0.16);
+}
+
+html, body, #root {
+  min-height: 100vh;
+  background: var(--color-base);
+  color: var(--color-t1);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+
+::selection {
+  background: rgba(16, 185, 129, 0.3);
+  color: #fff;
+}
+
+[data-theme="light"] ::selection {
+  color: #1a1a1f;
+}
+
+/* Focus ring */
+*:focus-visible {
+  outline: 2px solid var(--color-em);
+  outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-edge-lit); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-t3); }
+
+/* Chart text inherits theme */
+.recharts-cartesian-axis-tick-value {
+  fill: var(--color-t3) !important;
+}
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: var(--color-edge) !important;
+}
